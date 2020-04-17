@@ -50,15 +50,15 @@ The skull cap is blocked when the filter level is set to moderate but not when i
 
 ## In-game configurable ping levels
 
-The "Ping Level" allows the user to control which lines in the config will ping and be drawn on the map. There is a new keyword, `TIER-x` that supports this. For example:
+The "Ping Tiers" setting allows the user to control which lines in the config will ping and be drawn on the map. There is a new keyword, `TIER-x` that supports this. For example:
 
 ![image](https://user-images.githubusercontent.com/39288882/79245919-a24ffa80-7e2d-11ea-968a-e620e0972b7c.png)
 
 ![image](https://user-images.githubusercontent.com/39288882/79245934-a9770880-7e2d-11ea-84fc-7297a43ca512.png)
 
-Above we set the skull cap as a `TIER-2` item. This means that "Ping Level" must be set to 2 or more in game in order for this item to ping. The `TIER-x` command impacts only the map-box and notification. It does not impact the item name. All items with an explicit name or a map condition are whitelisted regardless of the "Ping Level" setting in game.
+Above we set the skull cap as a `TIER-2` item. This means that "Ping Tiers" must be set to 2 or more in game in order for this item to ping. The `TIER-x` command impacts only the map-box and notification. It does not impact the item name. All items with an explicit name or a map condition are whitelisted regardless of the "Ping Tiers" setting in game.
 
-For example, in the following situation, the skull cap would be displayed in game regardless of "Ping Level", but it will only notify and map when "Ping Level" is set to 2 or more.
+For example, in the following situation, the skull cap would be displayed in game regardless of "Ping Tiers", but it will only notify and map when "Ping Tiers" is set to 2 or more.
 ```
 ItemDisplay[!RW NMAG skp]: %NAME%%MAP%%TIER-2%
 ItemDisplay[!RW NMAG skp]:

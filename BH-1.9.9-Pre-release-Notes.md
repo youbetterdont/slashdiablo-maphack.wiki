@@ -69,7 +69,7 @@ If no TIER level is specified, it defaults to TIER-0. This is essentially an unc
 ## Craft affix level condition and display
 New as of 1.9.9-b10.
 
-There is a new keyword, `CRAFTALVL` that evaluates to the affix level of an item if it were to be crafted by the character holding it. For example, the below displays the new affix level as part of the item description.
+There is a new keyword `CRAFTALVL` that evaluates to the affix level of an item if it were to be crafted by the character holding it. For example, the below displays the new affix level as part of the item description.
 ```
  // Magic Amulets [VERBOSE]
  ItemDisplay[MAG amu]: %NAME%{%WHITE%Caster: %ORANGE%Ral %PURPLE%O%WHITE%Perfect %BLUE%Jewel %WHITE%(%CRAFTALVL%)}

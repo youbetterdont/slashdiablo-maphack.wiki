@@ -45,7 +45,7 @@ Here's an example of what can be done using the "Filter Level":
 
 ![image](https://user-images.githubusercontent.com/39288882/79245509-0aeaa780-7e2d-11ea-889a-d3ee75073c5a.png)
 
-The skull cap is blocked when the filter level is set to moderate but not when it is set to None. This is because of the `FILTLVL>0` condition in the blocking line. A setting of `None` corresponds to 0, `Moderate` to 1, and `Aggressive` to 2.
+The skull cap is blocked when the filter level is set to moderate but not when it is set to None. This is because of the `FILTLVL>0` condition in the blocking line.
 
 
 ## In-game configurable ping levels

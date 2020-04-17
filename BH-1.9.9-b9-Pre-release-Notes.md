@@ -173,3 +173,34 @@ ItemDisplay[blah]: %NAME%%MAP%%notify-2%
 * When "Item Close Notifications" is disabled, the detailed notifications are no longer generated when you leave an area and return to the item or when you drop an item. This uses `ITEMFLAG_NEW` described [here](https://d2mods.info/forum/viewtopic.php?p=486829#p486829). Also see the 4th hex digit in the test below, i.e., a0**2**010.
 
 ![image](https://user-images.githubusercontent.com/39288882/78140735-52117b00-73df-11ea-8734-2663def2af8b.png)
+
+## No blank item names
+
+This release tweaks the item rules slightly so that more conditions are required to create a ignore rules (rules that block items from dropping). Before, an ignore rule would be created in the following situations.
+```
+ItemDisplay[blah]: %MAP%
+ItemDisplay[blah]: %NAME%
+```
+The above previously resulted in a blank item name. The item was not blocked because of the `%MAP% command, but still this is probably not desirable behavior. In this release, the item name is no longer be blank.
+```
+ItemDisplay[blah]: %CONTINUE%
+ItemDisplay[blah]: %NAME%
+```
+The above would also result in a blank item name. Additionally, the item was blocked in this case. In this release, the item name is preserved, and no ignore rule is created. This is kind of a corner case, but I think this is the more desirable behavior.
+
+### Summary
+
+In this release, an ignore rule is only created when the item name and description are not blank, there is no map action, **and** there is no `%CONTINUE%` statement. Essentially only blank lines can create ignore rules now.
+
+Blank item names should no longer be generated as a result of the above changes. To warn users that an item they see in game will be blocked by the packet filter, a `[blocked]` tag is added to the item. For example:
+
+![image](https://user-images.githubusercontent.com/39288882/77542745-e28e0f80-6e63-11ea-90c1-770a0a4f8871.png)
+
+The blocked tag is only generated when the item has an ignore rule and not an explicit whitelist rule (could be any valid name or a map condition). 
+
+This change also fixes some other undesirable behavior.
+```
+ItemDisplay[blah]: %NAME%%MAP%%CONTINUE%
+ItemDisplay[blah]: 
+```
+Previously, the above would result in a blank item name, but the item would still spawn in game and ping. After the fix, the item name will no longer be blank. The item will ping as before.

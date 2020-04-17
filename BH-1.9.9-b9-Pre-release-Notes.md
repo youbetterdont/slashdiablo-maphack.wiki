@@ -56,7 +56,15 @@ The "Ping Level" allows the user to control which lines in the config will ping 
 
 ![image](https://user-images.githubusercontent.com/39288882/79245934-a9770880-7e2d-11ea-84fc-7297a43ca512.png)
 
-If no TIER level is specified, it defaults to TIER-0.
+Above we set the skull cap as a `TIER-2` item. This means that "Ping Level" must be set to 2 or more in game in order for this item to ping. The `TIER-x` command impacts only the map-box and notification. It does not impact the item name. All items with an explicit name or a map condition are whitelisted regardless of the "Ping Level" setting in game.
+
+For example, in the following situation, the skull cap would be displayed in game regardless of "Ping Level", but it will only notify and map when "Ping Level" is set to 2 or more.
+```
+ItemDisplay[!RW NMAG skp]: %NAME%%MAP%%TIER-2%
+ItemDisplay[!RW NMAG skp]:
+```
+
+If no TIER level is specified, it defaults to TIER-0. This is essentially an unconditional map + notification.
 
 # New Behavior
 

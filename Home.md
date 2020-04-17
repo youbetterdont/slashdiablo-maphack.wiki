@@ -1,4 +1,4 @@
-# BH 1.9.9 Pre-release Notes
+# BH 1.9.9-b9 Pre-release Notes
 
 ## New Features
 

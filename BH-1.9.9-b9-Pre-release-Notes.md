@@ -1,8 +1,6 @@
-# BH 1.9.9-b9 Pre-release Notes
+# New Features
 
-## New Features
-
-### Item Descriptions
+## Item Descriptions
 
 Item descriptions allow users to add custom descriptions to items. For example, we can set a line describing how to make a Hoto runeword with an eligible flail (below).
 
@@ -33,13 +31,13 @@ ItemDisplay[NMAG !RW ETH fla SOCK=4]: {%NAME% (best base)}
 ```
 Above, the description will be "Heart of the Oak: KoVexPulThul (best base)" for an eth 4 socket flail. The `%NAME%` keyword becomes a replacement token for the description up to that point.
 
-### Native ilvl display
+## Native ilvl display
 
 The item level is now displayed within the item properties. Similarly, affix level is shown for magic, rare, and crafted quality items. Affix level is only shown if it is different than item level. Additionally, the user must set "Advanced Item Display" and "Show iLvl" for these features to be active. Below shows some rare gloves with item level and affix level display.
 
 ![image](https://user-images.githubusercontent.com/39288882/77383136-54b90400-6d3f-11ea-91d8-554a44c610a3.png)
 
-### In-game item filter modes
+## In-game item filter modes
 
 This release adds support in game filter modes. The in-game menu supports four options for "Filter Level": None, Minimal, Moderate, and Aggressive. It is up to the BH.cfg to set the behavior for the filter modes. There is a new keyword `FILTLVL` to support these modes. The modes described previously correspond to `FILTLVL` 0, 1, 2, and 3, respectively.
 
@@ -50,7 +48,7 @@ Here's an example of what can be done using the "Filter Level":
 The skull cap is blocked when the filter level is set to moderate but not when it is set to None. This is because of the `FILTLVL>0` condition in the blocking line. A setting of `None` corresponds to 0, `Moderate` to 1, and `Aggressive` to 2.
 
 
-### In-game configurable ping levels
+## In-game configurable ping levels
 
 The "Ping Level" allows the user to control which lines in the config will ping and be drawn on the map. There is a new keyword, `TIER-x` that supports this. For example:
 
@@ -60,9 +58,9 @@ The "Ping Level" allows the user to control which lines in the config will ping 
 
 If no TIER level is specified, it defaults to TIER-0.
 
-## New Behavior
+# New Behavior
 
-### Item Name Whitelisting
+## Item Name Whitelisting
 
 This change impacts the priority of display rules that set item names vs. block them. Item display lines that set a name without the use of `%CONTINUE%` will take priority over blocking lines after this change. This makes it easier to white-list items without causing them to be drawn on the map or generate a notification. Here are some examples.
 
@@ -99,7 +97,7 @@ ItemDisplay[blah]:
 **Before:** Item is displayed and pinged.
 **After:** Item is displayed and pinged.
 
-### Notify color behavior changes
+## Notify color behavior changes
 
 The behavior of notify colors has been changed. This only has an effect when "Item Detailed Notifications" is off. The main change is to make notify-color respect `%CONTINUE%`. We also never overwrite a defined notify-color with an undefined or dead color.
 
@@ -168,7 +166,7 @@ ItemDisplay[blah]: %NAME%%MAP%%notify-2%
 ```
 **Before:** The color of `blah` is 2. **After:** The color of `blah` is 2.
 
-### Item Detailed Notifications improvements
+## Item Detailed Notifications improvements
 
 * "Item detailed notifications" works as before when "Item Close Notifications" is enabled.
 * `%notify-dead%` is now supported with detailed notifications. This can be used to disable the notification while keeping a map box.

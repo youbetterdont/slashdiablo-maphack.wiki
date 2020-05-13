@@ -85,6 +85,14 @@ The keyword can also be used as part of the filter condition. For example:
 
 # New Behavior
 
+## Split configuration file
+
+The in-game settings have been stripped out of `BH.cfg` and placed in a new file called `BH_settings.cfg`. This new file contains all the settings that the in-game menu can change. The new file is largely up to the user to maintain, though they can start with a template.
+
+`BH.cfg` contains all of the advanced item display lines. This file will be updated by the Slash Diablo Launcher.
+
+In particular, `BH.cfg` contains only `ItemDisplay`, `SkillList`, and `TabSkillList` lines. `BH_settings.cfg` contains everything else. The in-game menu can change only `BH_settings.cfg`.
+
 ## Item Name Whitelisting
 
 This change impacts the priority of display rules that set item names vs. block them. Item display lines that set a name without the use of `%CONTINUE%` will take priority over blocking lines after this change. This makes it easier to white-list items without causing them to be drawn on the map or generate a notification. Here are some examples.
